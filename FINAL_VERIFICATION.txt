@@ -1,0 +1,20 @@
+COS30019 A2B Group 2 - Verification on 29 November 2026
+Base project: COS30019_Group2_WoShiniba_A2B (8).zip
+Updated code file: gui/app.py (three outdated model-coverage/evaluation descriptions only).
+No saved model, data processing, or routing algorithm files changed.
+
+1. python -m unittest discover -s tests -v : 166 tests, OK
+2. python run_a2b_testcases.py : 28 PASS, 0 FAIL, 0 ERROR
+3. python run_15_testcases.py : 15 testcases x 6 search methods, 90/90 PASS
+4. gui.app build_app() : 80 Gradio components, built successfully
+5. model_coverage : GRU/LSTM/Regression Tree each 40 SCATS sites at 15/30/60 minutes
+6. Report final render: 12 pages (cover, contents, 10 content pages).
+7. Supporting evidence: 8 pages, including all 28 test cases and ten screenshot exhibits.
+
+IMPORTANT FINAL MANUAL ACTIONS:
+- Review contribution statements and confirm named responsibilities with team members.
+- Transfer draft information to the official Canvas Who Did What form and collect signatures; the provided draft is UNSIGNED.
+- Verify Group2.docx is the filename required by your actual assigned Team ID.
+- Confirm tutor acceptance of Regression Tree and the origin-flow convention from your dated consultation record.
+- Confirm whether optional supporting evidence is allowed separately; all required main-report sections are in the 10-page primary report.
+- Test startup and GUI visually on your final Windows submission environment.

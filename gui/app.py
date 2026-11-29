@@ -425,7 +425,7 @@ def build_app() -> gr.Blocks:
                         destination = gr.Dropdown(label="Destination SCATS site", choices=sites,
                                                   value=dest_site, allow_custom_value=True)
                         route_time = gr.Textbox(label="Last observed date/time", value=DEFAULT_COMPARISON_TIME,
-                                                info="Held-out test example. Choose 15, 30 or 60 minutes ahead; full-network GRU/LSTM coverage is currently available at 15 minutes.")
+                                                info="Held-out test example. GRU, LSTM and Regression Tree have trained models at all 40 sites for 15-, 30- and 60-minute horizons.")
                         route_model = gr.Dropdown(label="Prediction model", choices=list(VALID_MODELS), value=default_model)
                         route_horizon = gr.Dropdown(label="Prediction horizon (min)", choices=[15, 30, 60], value=default_horizon)
                         search_method = gr.Dropdown(
@@ -485,7 +485,7 @@ def build_app() -> gr.Blocks:
                 headline_md, summary_table, overview_html = comparison_overview()
                 gr.Markdown("### GRU vs LSTM vs Regression Tree\n" + headline_md)
                 gr.Markdown(
-                    "All numbers are on the same held-out test data (27–31 Oct 2006, 480 points per site) "
+                    "Model comparisons use aligned held-out test observations (27–31 Oct 2006); valid counts vary by site because missing intervals are excluded. "
                     "with an 8-reading lookback. Sources: `results/model_comparison/three_model/` "
                     "(Anson's matched comparison) and `results/model_comparison/regression_tree/` "
                     "(Regression Tree extras and the last-reading baseline).")
@@ -501,7 +501,7 @@ def build_app() -> gr.Blocks:
                     cmp_site = gr.Dropdown(label="SCATS site", choices=sites, value=start_site,
                                            allow_custom_value=True, scale=1)
                     cmp_horizon = gr.Dropdown(label="Minutes ahead", choices=[15, 30, 60], value=15, scale=1,
-                                              info="30/60 min: all three models only at site 2000")
+                                              info="All three models have 40-site coverage at 15, 30 and 60 minutes")
                     cmp_day = gr.Dropdown(label="Test day", choices=list(comparison_view.TEST_DAYS),
                                           value="2006-10-30", scale=1)
                     cmp_btn = gr.Button("Show", variant="primary", scale=0)
